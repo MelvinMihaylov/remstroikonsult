@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 
-import { PastDueNotice } from "../components/billing/past-due-notice";
 import { getSiteUrl, siteConfig, socialPreview } from "./site-config";
 
 const siteUrl = getSiteUrl();
@@ -62,11 +61,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  /** Keeps the suspended site out of search results; drop it when restoring. */
-  robots: {
-    index: false,
-    follow: false,
-  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
@@ -111,10 +105,7 @@ export default function RootLayout({
         <meta name="msapplication-config" content="/browserconfig.xml" />
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </head>
-      <body className="past-due-lock">
-        {children}
-        <PastDueNotice />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
